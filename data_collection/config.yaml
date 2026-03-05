@@ -1,0 +1,39 @@
+# Data collection configuration for AIC cable insertion task
+
+# Target number of episodes to collect
+target_episodes: 1000
+
+# Output directory for dataset
+output_dir: ./aic_demos
+
+# Task description for LeRobot dataset
+task_description: "Insert cable connector into port"
+
+# FPS for recording (should match camera rate)
+fps: 20
+
+# Episode parameters
+episode_timeout_sec: 30       # Max time for CheatCode to complete insertion
+settle_pause_sec: 0.5         # Physics settle time after reset/spawn
+
+# Scene randomization
+randomization:
+  # Task board pose perturbation (Gaussian noise)
+  board_xy_std_m: 0.003       # ±3mm std on XY position
+  board_z_std_m: 0.001        # ±1mm std on Z position
+  board_yaw_std_deg: 2.0      # ±2° std on yaw rotation
+
+  # Whether to enable randomization (can disable for debugging)
+  enable_board_randomization: true
+
+# Default task board pose (from sample_config.yaml)
+task_board:
+  x: 0.15
+  y: -0.2
+  z: 1.14
+  yaw: 3.1415  # ~180 degrees
+
+# Connector types to collect (balanced distribution)
+connector_types:
+  - sfp_sc_cable
+  - sfp_sc_cable_reversed
